@@ -1,0 +1,42 @@
+{
+  "name": "simline-mac",
+  "version": "0.1.0",
+  "description": "Simline for Mac: send and receive your iPhone's texts through Messages on your Mac, from the Simline API.",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://simline.dev",
+  "type": "module",
+  "bin": {
+    "simline-mac": "dist/simline-mac.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@simline/protocol": "file:./protocol",
+    "@types/node": "^22.20.7",
+    "@types/ws": "^8.18.1",
+    "effect": "^4.1.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simlinedev/simline-mac.git"
+  },
+  "bugs": {
+    "url": "https://github.com/simlinedev/simline-mac/issues"
+  }
+}
