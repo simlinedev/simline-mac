@@ -25,10 +25,16 @@ jobs:
         run: |
           v=$(node -p "require('./package.json').version")
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME does not match package.json version $v"; exit 1; }
+      - name: npm 11.5+ (needed for trusted publishing)
+        run: npm install -g npm@latest
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - name: Publish (builds in prepack)
-        run: npm publish --provenance --access public
+        # Trusted publishing (OIDC) when set up on npmjs.com; NPM_TOKEN only if it exists.
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then rm -f "$NPM_CONFIG_USERCONFIG"; fi
+          npm publish --provenance --access public
         env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
