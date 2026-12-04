@@ -49,5 +49,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="v${{ steps.check.outputs.version }}"
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then echo "tag $tag exists; skipping"; exit 0; fi
           git tag "$tag" && git push origin "$tag"
           gh release create "$tag" --title "$tag" --generate-notes
