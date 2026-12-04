@@ -34,10 +34,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/simlinedev/simline-mac.git"
+    "url": "git+https://github.com/simlinedev/mac.git"
   },
   "bugs": {
-    "url": "https://github.com/simlinedev/simline-mac/issues"
+    "url": "https://github.com/simlinedev/mac/issues"
   },
   "publishConfig": {
     "access": "public",
