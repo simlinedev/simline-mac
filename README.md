@@ -20,14 +20,13 @@ It works on its own while your Mac is awake and signed in to Messages.
 2. On your Mac, in Terminal:
 
    ```bash
-   npx -y https://simline.dev/mac/simline-mac.tgz pair KQ74XM   # your code
-   npx -y https://simline.dev/mac/simline-mac.tgz doctor        # checks everything below, says how to fix what's missing
-   npx -y https://simline.dev/mac/simline-mac.tgz install       # start at login, restart if it stops
+   npx @simline/mac@latest pair KQ74XM   # your code
+   npx @simline/mac@latest doctor        # checks everything below, says how to fix what's missing
+   npx @simline/mac@latest install       # start at login, restart if it stops
    ```
 
-   `npx` (part of Node.js) downloads Simline for Mac from simline.dev and runs it; there's nothing
-   else to install. `https://simline.dev/mac/simline-mac.tgz` is always the newest version;
-   `https://simline.dev/mac/simline-mac-0.1.0.tgz` is a given one.
+   `npx` (part of Node.js) downloads Simline for Mac from npm ([`@simline/mac`](https://www.npmjs.com/package/@simline/mac))
+   and runs it; there's nothing else to install. `@latest` is always the newest version.
 
 3. Grant the permissions `doctor` asks for (once):
    - **Full Disk Access** — System Settings → Privacy & Security → Full Disk Access. Add your terminal
@@ -42,7 +41,7 @@ when the display is off.
 
 ## Commands
 
-`simline-mac <command>` below is short for `npx -y https://simline.dev/mac/simline-mac.tgz <command>`.
+`simline-mac <command>` below is short for `npx @simline/mac@latest <command>`.
 
 | Command | What it does |
 |---|---|
@@ -61,13 +60,12 @@ Update to a new version (and restart the background service) by installing it by
 number, e.g.:
 
 ```bash
-npx -y https://simline.dev/mac/simline-mac-0.2.0.tgz install
+npx @simline/mac@0.2.0 install
 ```
 
-Name the version: npx remembers a URL it has already run and keeps using what it downloaded
-then, so `simline-mac.tgz` would install your current version again. The dashboard, the
-server's version policy and `run` all print the command with the right version.
-`https://simline.dev/mac/latest.json` says what the newest version is (`version`, `url`, `sha256`).
+Naming the version makes the command exact: npx can keep using a copy it already downloaded.
+The dashboard, the server's version policy and `run` all print the command with the right
+version. `npm view @simline/mac version` says what the newest version is.
 
 `run` checks the server's version policy at startup (`GET /v1/app/version`) and logs when a
 newer version is available. If the server no longer supports this version (at startup, or when
@@ -124,13 +122,9 @@ Run `simline-mac doctor` first. It explains each problem with the steps to fix i
 
 ## Development
 
-simline.dev serves the package: `apps/web`'s build (`scripts/build-mac.mjs`) bundles this app
-and writes `dist/mac/simline-mac.tgz`, `simline-mac-<version>.tgz` and `latest.json`. The
-tarball holds `package.json`, this README and `dist/simline-mac.mjs`, nothing else. To release,
-bump `version` in `package.json` (always, for any change here: the versioned URL is cached as
-immutable), deploy the website, then raise the macOS `latestVersionCode`
-in the API's `APP_VERSION_POLICY` (the update command follows it). The site only carries the
-current version's tarball, so an older versioned URL stops working after the next release.
+Releases go to npm as `@simline/mac`: bump `version` in `package.json` and push to `main`; the
+publish workflow tests it, publishes it (with provenance) and tags the release. Then raise the
+macOS `latestVersionCode` in the server's version policy so the update command follows it.
 
 The macOS parts sit behind small interfaces with fakes, so everything runs on Linux:
 `MessagesSender` (`osascript` / `FakeMessages`), `ChatDb` (read-only `node:sqlite` on chat.db /
@@ -138,9 +132,9 @@ a fixture database with the real schema), `Keychain` (`security` / a 0600 file),
 (`launchctl` / a fake), `SystemInfo`.
 
 ```bash
-pnpm --filter simline-mac typecheck
-pnpm --filter simline-mac test
-pnpm --filter simline-mac build     # dist/simline-mac.mjs: one file, no dependencies
+npm run typecheck
+npm run test
+npm run build     # dist/simline-mac.mjs: one file, no dependencies
 ```
 
 End to end against `wrangler dev` (see `apps/api/README.md`), with Messages faked:

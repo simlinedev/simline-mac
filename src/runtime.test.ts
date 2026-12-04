@@ -208,7 +208,7 @@ describe("Runtime against a fake server", () => {
     const { runtime, server, runtimeFile } = await start()
     await server.waitFor(() => server.of("hello").length === 1)
     expect(server.versionHeaders[0]).toBe("1") // 0.0.0-dev
-    const frame = { type: "updateRequired", minVersionCode: 101, latestVersionCode: 102, updateUrl: "https://simline.dev/docs/guides/iphone/", updateCommand: "npx -y https://simline.dev/mac/simline-mac-0.1.2.tgz install" }
+    const frame = { type: "updateRequired", minVersionCode: 101, latestVersionCode: 102, updateUrl: "https://simline.dev/docs/guides/iphone/", updateCommand: "npx @simline/mac@0.1.2 install" }
     server.push(frame)
     server.sockets[0]?.close(4003, "update required")
     expect(await runtime.exited).toBe("update_required")

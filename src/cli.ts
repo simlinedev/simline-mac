@@ -2,7 +2,7 @@ import { existsSync, rmSync } from "node:fs"
 import { parseArgs } from "node:util"
 import type { ChatDb } from "./chatdb/ChatDb.js"
 import type { FixtureChatDb } from "./chatdb/fixture.js"
-import { cmd, DOWNLOAD_BASE, packageUrl, updateCommandFor } from "./commands.js"
+import { cmd, PACKAGE, updateCommandFor } from "./commands.js"
 import { formatDoctor, runDoctor } from "./doctor.js"
 import { FileStateStore } from "./engine/state.js"
 import type { MessagesSender } from "./messages/MessagesApp.js"
@@ -58,8 +58,8 @@ export interface Context {
 const HELP = `Simline for Mac ${APP_VERSION}
 Send and receive your iPhone's texts through Messages on your Mac.
 
-Usage: npx -y ${packageUrl()} <command> [options]
-       (a given version: ${DOWNLOAD_BASE}/simline-mac-<version>.tgz)
+Usage: npx ${PACKAGE}@latest <command> [options]
+       (a given version: npx ${PACKAGE}@<version> <command>)
 
 Commands:
   pair <CODE>     Pair this Mac with your Simline workspace (code from Devices → Pair device)
@@ -262,7 +262,7 @@ const install = async (ctx: Context): Promise<number> => {
     return 1
   }
   if (!ctx.appScript) {
-    ctx.err(`\`install\` works from the built package (${packageUrl()}; run \`pnpm build\` first when developing).`)
+    ctx.err(`\`install\` works from the published package (npx ${PACKAGE}@latest install; run \`pnpm build\` first when developing).`)
     return 1
   }
   installAppCopy(ctx.appScript, ctx.paths.installedApp)

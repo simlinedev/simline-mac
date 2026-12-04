@@ -1,0 +1,23 @@
+# One-off: the package moved to @simline/mac and @simline/n8n-nodes-sms, so remove the old
+# unscoped names (published the same day, nothing depends on them).
+name: Remove old package names
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/unpublish-old-names.yml]
+  workflow_dispatch:
+jobs:
+  unpublish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Unpublish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for p in simline-mac n8n-nodes-simline; do
+            if npm view "$p" version >/dev/null 2>&1; then npm unpublish "$p" --force; else echo "$p already gone"; fi
+          done

@@ -1,5 +1,5 @@
 {
-  "name": "simline-mac",
+  "name": "@simline/mac",
   "version": "0.1.0",
   "description": "Simline for Mac: send and receive your iPhone's texts through Messages on your Mac, from the Simline API.",
   "license": "AGPL-3.0-only",
@@ -38,5 +38,9 @@
   },
   "bugs": {
     "url": "https://github.com/simlinedev/simline-mac/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

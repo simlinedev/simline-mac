@@ -149,7 +149,7 @@ describe("status, install, unpair, doctor", () => {
     expect(plist).toMatch(/<string>\/opt\/homebrew\/bin\/node<\/string>\s*<string>[^<]*simline-mac\.mjs<\/string>\s*<string>run<\/string>/)
     expect(out.join("\n")).toContain(`Started as: /opt/homebrew/bin/node ${paths.installedApp} run`)
 
-    writeFileSync(app, "// 0.2.0") // npx -y https://simline.dev/mac/simline-mac-0.2.0.tgz install
+    writeFileSync(app, "// 0.2.0") // npx @simline/mac@0.2.0 install
     expect(await run("install")).toBe(0)
     cache.cleanup() // npx caches come and go
     expect(readFileSync(paths.installedApp, "utf8")).toBe("// 0.2.0")
@@ -244,7 +244,7 @@ describe("run and the version policy (issue #69)", () => {
       recommendedVersionCode: 102,
       minSupportedVersionCode,
       updateUrl: "https://www.npmjs.com/package/simline-mac",
-      updateCommand: "npx -y https://simline.dev/mac/simline-mac-0.1.2.tgz install",
+      updateCommand: "npx @simline/mac@0.1.2 install",
       message: "0.1.0 can resend texts after a crash."
     }
   })
@@ -268,7 +268,7 @@ describe("run and the version policy (issue #69)", () => {
     const text = err.join("\n")
     expect(text).toContain("no longer supported")
     expect(text).toContain("0.1.1 or later (latest: 0.1.2)")
-    expect(text).toContain("npx -y https://simline.dev/mac/simline-mac-0.1.2.tgz install")
+    expect(text).toContain("npx @simline/mac@0.1.2 install")
     expect(text).toContain("0.1.0 can resend texts after a crash.")
     expect(requests.at(-1)?.url).toBe("https://api.simline.dev/v1/app/version")
     expect(sleeps).toEqual([]) // in a terminal: exit right away
